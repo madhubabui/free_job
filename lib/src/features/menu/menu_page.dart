@@ -1,8 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../services/local_db.dart';
 
-class MenuPage extends StatelessWidget {
+class MenuPage extends StatefulWidget {
   const MenuPage({super.key});
+
+  @override
+  State<MenuPage> createState() => _MenuPageState();
+}
+
+class _MenuPageState extends State<MenuPage> {
+  late bool _autoSave;
+
+  @override
+  void initState() {
+    super.initState();
+    _autoSave = LocalDb.getAutoSave();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,8 +32,11 @@ class MenuPage extends StatelessWidget {
         onTap: () => context.push('/saved'),
       ),
       SwitchListTile(
-        value: false,
-        onChanged: (v) {},
+        value: _autoSave,
+        onChanged: (v) async {
+          await LocalDb.setAutoSave(v);
+          if (mounted) setState(() => _autoSave = v);
+        },
         secondary: const Icon(Icons.autorenew),
         title: const Text('Auto Save'),
         subtitle: const Text('Automatically save viewed statuses'),

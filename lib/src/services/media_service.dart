@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
+import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import '../core/models/media_item.dart';
 
@@ -34,6 +35,27 @@ class MediaService extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<Directory> savedDir() async {
+    final dir = await getApplicationDocumentsDirectory();
+    final saved = Directory(p.join(dir.path, 'saved_statuses'));
+    if (!saved.existsSync()) saved.createSync(recursive: true);
+    return saved;
+  }
+
+  Future<String?> saveCopy(MediaItem item) async {
+    try {
+      final src = File(item.path);
+      if (!await src.exists()) return null;
+      final targetDir = await savedDir();
+      final fileName = '${DateTime.now().millisecondsSinceEpoch}_${p.basename(item.path)}';
+      final dest = File(p.join(targetDir.path, fileName));
+      await src.copy(dest.path);
+      return dest.path;
+    } catch (_) {
+      return null;
+    }
+  }
+
   // Group by date label (e.g., Today, Yesterday, 2024-10-01)
   Map<String, List<MediaItem>> groupedByDay() {
     final Map<String, List<MediaItem>> map = {};
@@ -46,8 +68,8 @@ class MediaService extends ChangeNotifier {
     return map;
   }
 
-  bool _isImage(String path) =&gt; path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png') || path.endsWith('.webp');
-  bool _isVideo(String path) =&gt; path.endsWith('.mp4') || path.endsWith('.mov') || path.endsWith('.mkv');
+  bool _isImage(String path) => path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png') || path.endsWith('.webp');
+  bool _isVideo(String path) => path.endsWith('.mp4') || path.endsWith('.mov') || path.endsWith('.mkv');
 
   String _friendlyDate(DateTime date) {
     final now = DateTime.now();
@@ -58,7 +80,7 @@ class MediaService extends ChangeNotifier {
     return DateFormat('yMMMd').format(date);
   }
 
-  Future&lt;Directory&gt; _ensureSampleMedia() async {
+  Future<Directory> _ensureSampleMedia() async {
     final dir = await getApplicationDocumentsDirectory();
     final sample = Directory('${dir.path}${Platform.pathSeparator}sample_statuses');
     if (!sample.existsSync()) {
@@ -68,4 +90,5 @@ class MediaService extends ChangeNotifier {
     }
     return sample;
   }
+}
 }
