@@ -1,0 +1,48 @@
+name: statuspro
+description: StatusPro - WhatsApp Status Saver. Full-stack Flutter Android app with modern UI.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.6.1
+  hooks_riverpod: ^2.6.1
+  flutter_hooks: ^0.20.5
+  go_router: ^14.2.7
+  google_fonts: ^6.2.1
+  shimmer: ^3.0.0
+  animations: ^2.0.11
+  photo_view: ^0.15.0
+  video_player: ^2.9.2
+  chewie: ^1.8.5
+  url_launcher: ^6.3.1
+  shared_preferences: ^2.3.2
+  permission_handler: ^11.3.1
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.4
+  intl: ^0.19.0
+  external_path: ^1.0.3
+
+  # Firebase (optional; enable when configuring backend)
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.4
+  firebase_storage: ^12.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner: ^2.4.12
+  hive_generator: ^2.0.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
