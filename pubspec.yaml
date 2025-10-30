@@ -27,7 +27,6 @@ dependencies:
   hive_flutter: ^1.1.0
   path_provider: ^2.1.4
   intl: ^0.19.0
-  external_path: ^1.0.3
 
   # Firebase (optional; enable when configuring backend)
   firebase_core: ^3.6.0
